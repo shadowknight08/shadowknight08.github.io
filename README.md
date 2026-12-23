@@ -10,4 +10,4 @@ python3 -m http.server 8000
 
 The opening demo is a small model of multiplayer netcode. Change ping and packet loss, or switch off client prediction and interpolation, to see what each does.
 
-Fonts: Lilita One and Figtree, both under the SIL Open Font License.
+Fonts: Lilita One, Figtree and Patrick Hand, all under the SIL Open Font License.

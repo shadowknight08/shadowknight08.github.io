@@ -155,17 +155,26 @@
 
 <section class="ai" id="ai">
   <div class="container">
-  <div class="head split">
-  <h2>AI agents that help run live games</h2>
-  <p class="lead">At Gape Labs I build LLM-based agents for LiveOps, and the gameplay architecture they plug into.</p>
+  <div class="head">
+    <h2>AI agents that help run live games</h2>
+    <p class="lead">At Gape Labs I build LLM-based agents for LiveOps, and the gameplay architecture they plug into.</p>
+    <p class="after">These workflows take over repetitive production and live-ops setup, so the team spends its time on design decisions.</p>
   </div>
-  <ol class="flow">
-    <li><h3>Read</h3><p>The agent reads game and player data.</p></li>
-    <li><h3>Plan</h3><p>It plans the work: an event, a content update or an economy change.</p></li>
-    <li class="key"><h3>Use a safe tool</h3><p>I designed this layer. Agents get well-defined actions, never open-ended access.</p></li>
-    <li><h3>Change the live game</h3><p>Changes respect player state, sync and the cost of a bad live update.</p></li>
-  </ol>
-  <p class="after">These workflows take over repetitive production and live-ops setup, so the team spends its time on design decisions.</p>
+  <div class="pad-sheet">
+    <div class="chart">
+      <ol class="flow" role="list">
+        <li><div class="node read"><h3>Read</h3><p>The agent reads game and player data.</p></div><svg class="down" viewBox="0 0 24 48" aria-hidden="true"><path d="M12 2c-2 12 3 20 0 40M4 33l8 10 8-10"/></svg></li>
+        <li><div class="node plan"><h3>Plan</h3><p>It plans the work:</p></div>
+          <svg class="fan" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0C60 26 20 12 20 40M60 0V40M60 0C60 26 100 12 100 40"/></svg>
+          <ul><li>an event</li><li>a content update</li><li>an economy change</li></ul>
+          <svg class="fan" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C20 28 60 14 60 40M60 0V40M100 0C100 28 60 14 60 40"/></svg></li>
+        <li><div class="node key"><h3>Use a safe tool</h3><p>I designed this layer. Agents get well-defined actions.</p></div><svg class="down" viewBox="0 0 24 48" aria-hidden="true"><path d="M12 2c-2 12 3 20 0 40M4 33l8 10 8-10"/></svg></li>
+        <li><div class="node live"><h3>Change the live game</h3><p>Changes respect player state, sync and the cost of a bad live update.</p>
+          <svg class="toon" viewBox="0 0 28 27" aria-hidden="true"><path class="i" d="M6 21h6v6H6zM16 21h6v6h-6z"/><rect class="i" width="24" height="23" rx="7"/><rect class="w" x="2" y="2" width="20" height="19" rx="5"/><path class="p" d="M7 2h10a5 5 0 0 1 5 5v2H2V7a5 5 0 0 1 5-5z"/><path class="i" d="M13 7.500h14v3H13zM12 12.500h3v5h-3zM17 12.500h3v5h-3z"/></svg></div></li>
+      </ol>
+      <p class="blocked"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 9c10 9 20 18 32 31M39 7C29 17 18 28 8 41"/></svg><span>Never open-ended access</span></p>
+    </div>
+  </div>
   </div>
 </section>
 

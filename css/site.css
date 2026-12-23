@@ -1,11 +1,14 @@
 @font-face{font-family:"Lilita One";src:url(../assets/fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(../assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 
+@font-face{font-family:"Patrick Hand";src:url(../assets/fonts/patrick-hand-latin-400-normal.woff2) format("woff2");font-display:swap}
+
 /* One fixed palette. Change the site's colours here. */
 :root{
   color-scheme:light;
   --yellow:#ffcf24; --pink:#ff4b93; --cyan:#35c9f3; --ink:#1c1428; --paper:#fff;
   --night:#24106b; --felt:#5a35d6; --deep:#150844; --lilac:#d9ceff; --suit:#d3114f; --glow:#ffe07a; --pale:#fff1bd;
+  --sheet:#fffdf3; --rule:#bfe3f5; --margin:#ff9dbf; --hand:"Patrick Hand","Comic Sans MS",cursive;
   --edge:max(5vw,18px,(100vw - 1240px)/2);
   --display:"Lilita One","Arial Black",sans-serif;
 }
@@ -120,13 +123,46 @@ section h2{font-size:clamp(40px,5.6vw,76px);line-height:1;max-width:14em}
 .guards dt{color:var(--yellow)}
 .guards dd{max-width:68ch}
 
-/* AI: four verbs, read top to bottom. The yellow one is the part Anshul designed. */
+/* AI: a flow chart drawn on a spiral notepad */
 .ai{background:var(--pink)}
-.flow li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6px 28px;align-items:center;margin-inline:-24px;padding:clamp(14px,1.6vw,22px) 24px}
-.flow h3{font-size:clamp(34px,5.6vw,76px);line-height:1}
-.flow p{font-size:20px;font-weight:500;line-height:1.4}
-.flow .key{background:var(--yellow)}
-.after{margin-top:36px;font-size:20px;font-weight:500}
+.ai .container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}
+.ai .head{position:sticky;top:48px;margin:0}
+.ai h2{font-size:clamp(40px,4.6vw,62px)}
+.after{font-size:18px;font-weight:500}
+.pad-sheet{position:relative;padding:76px 28px 40px 60px;border:4px solid var(--ink);border-radius:18px;
+  background:linear-gradient(90deg,transparent 40px,var(--margin) 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 32px,var(--rule) 32px 34px) 0 60px,var(--sheet);
+  background-repeat:no-repeat,no-repeat,repeat;
+  box-shadow:0 8px 0 -1px var(--sheet),0 8px 0 3px var(--ink),0 17px 0 -4px var(--sheet),0 17px 0 0 var(--ink)}
+.pad-sheet::before{content:"";position:absolute;inset:-24px 12px auto;height:62px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='62'%3E%3Ccircle cx='23' cy='48' r='9' fill='%231c1428'/%3E%3Crect x='17' y='3' width='12' height='48' rx='6' fill='%23ffcf24' stroke='%231c1428' stroke-width='4'/%3E%3C/svg%3E") space}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) 116px;font-family:var(--hand)}
+.flow{display:contents}
+.flow>li{grid-column:1;display:grid;justify-items:center}
+.flow>li:nth-child(2){grid-row:2}
+/* These two run the crossed-out path back to its boxes. */
+.flow>li:nth-child(2n){position:relative}
+.flow>li:nth-child(2n)::after{content:"";position:absolute;left:50%;right:0;border-top:4px dashed var(--ink)}
+.flow>li:nth-child(2)::after{top:52px}
+.flow>li:nth-child(4)::after{bottom:62px}
+.node{position:relative;z-index:1;width:100%;max-width:440px;padding:14px 22px 16px;border:4px solid var(--ink);border-radius:22px 14px 26px 12px/14px 24px 12px 22px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node h3{font-size:32px}
+.node p{margin:4px auto 0;font-size:20px;line-height:1.25}
+.read{max-width:360px;background:var(--cyan)}
+.plan{max-width:300px;background:var(--paper)}
+.key{padding-block:22px 24px;background:var(--yellow)}
+.key h3{font-size:clamp(34px,3.6vw,46px)}
+.live{border-radius:44px;padding-inline:34px;background:var(--pink)}
+.toon{position:absolute;right:26px;bottom:calc(100% - 1px);width:46px}
+.toon .i{fill:var(--ink)}.toon .w{fill:var(--paper)}.toon .p{fill:var(--pink)}
+.down,.fan,.blocked svg{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.down{width:26px;height:52px;margin-block:8px 4px}
+.fan{width:100%;height:48px;margin-block:5px 0}
+.fan path{vector-effect:non-scaling-stroke}
+.flow ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.flow ul li{display:grid;place-items:center;min-height:62px;padding:8px;border:3px solid var(--ink);border-radius:12px 18px 10px 16px;background:var(--lilac);font-size:20px;line-height:1.1;text-align:center}
+.blocked{grid-column:2;grid-row:2/5;position:relative;display:grid;align-content:center;justify-items:end;margin:52px 0 62px;border:4px dashed var(--ink);border-left:0;border-radius:0 26px 26px 0;font-size:20px;line-height:1.1;text-align:center}
+.blocked svg{width:54px;margin-right:-29px;stroke:var(--suit);stroke-width:8}
+.blocked span{width:84px;margin:8px 12px 0 0;background:var(--sheet)}
 
 /* Experience: one row per job, the current one lit */
 .exp h2,.side h2{margin-bottom:clamp(28px,3.5vw,48px)}
@@ -191,7 +227,8 @@ summary:focus-visible{outline-offset:-5px}
   .split{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:end}
 }
 @media(max-width:980px){
-  .table,.lead-project,.jam,.with-shot{grid-template-columns:minmax(0,1fr)}
+  .ai .head{position:static}
+  .ai .container,.table,.lead-project,.jam,.with-shot{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr);gap:22px}
   .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px}
   .steps li::before{grid-row:span 2;font-size:64px}
@@ -206,9 +243,8 @@ summary:focus-visible{outline-offset:-5px}
   .roles ul{columns:1}
 }
 @media(max-width:760px){
-  .intro,.versus,.pair,.small,.about .container,.flow li,.guards div{grid-template-columns:minmax(0,1fr)}
+  .intro,.versus,.pair,.small,.about .container,.guards div{grid-template-columns:minmax(0,1fr)}
   .pair img{height:auto}
-  .flow li{margin-inline:-18px;padding-inline:18px}
   .intro p{font-size:18px}
   nav{gap:0 18px}
   nav .btn{margin-left:0}
@@ -219,10 +255,28 @@ summary:focus-visible{outline-offset:-5px}
   .about img{max-width:260px}
 }
 @media(max-width:560px){
+  .pad-sheet{padding:64px 12px 28px 20px}
+  .pad-sheet{background-position:-30px 0,0 60px,0 0}
+  .chart{grid-template-columns:minmax(0,1fr) 72px}
+  .node{padding-inline:12px}
+  .node h3{font-size:28px}
+  .node p,.flow ul li,.blocked{font-size:18px}
+  .flow ul{gap:6px}
+  .flow ul li{padding:6px 2px}
+  .toon{right:14px}
+  .blocked svg{width:42px;margin-right:-23px}
+  .blocked span{width:52px;font-size:16px}
   .felt{border-radius:60px;padding-inline:8px}
   .stage{grid-template-columns:minmax(0,1fr)}
   .pad{width:100%}.pad button{flex:1}
   .slide{flex-basis:40%}
+}
+@media(max-width:350px){
+  .pad-sheet{padding-inline:14px 8px}
+  .chart{grid-template-columns:minmax(0,1fr) 58px}
+  .flow ul{gap:4px}
+  .flow ul li{padding-inline:0;border-width:2px;font-size:15px}
+  .blocked span{width:44px;margin-right:9px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.demo,nav{display:none}}

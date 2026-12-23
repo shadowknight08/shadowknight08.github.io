@@ -29,7 +29,7 @@ A 60 Hz simulation records every tick. The server view is the recording half a p
 
 ## Layout
 
-The colour bands (yellow, white, purple, pink, cyan, ink) are the look; keep them. Below the hero, each section has its own layout. Avoid boxed cards, icon or bullet decoration, and repeated equal grids. Each job is a `<details>` row, and the current one has the class `now`.
+The colour bands (yellow, white, purple, pink, cyan, ink) are the look; keep them. Below the hero, each section has its own layout. Avoid boxed cards, icon or bullet decoration, and repeated equal grids. The AI section is a flow chart on a drawn notepad: Lilita One for box titles, Patrick Hand for the notes, thick ink outlines. Each job is a `<details>` row, and the current one has the class `now`.
 
 ## Content rules
 
