@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Anshul Jain</title>
-<meta name="claude:search" content="Portfolio website of Anshul Jain, a software engineer working in Unity and AI. It opens with a playable netcode demo on a bright yellow arcade-style page, then covers released games, a provably fair poker shuffle visitors can check, AI agent work, experience, side projects, skills and contact details. Also: personal site, resume, CV, game developer portfolio.">
+<meta name="claude:search" content="Portfolio website of Anshul Jain, a software engineer working in Unity and AI. It opens with a playable netcode demo on a dark arcade-style page, then covers released games, a provably fair poker shuffle visitors can check, AI agent work, experience, side projects, skills and contact details. Also: personal site, resume, CV, game developer portfolio.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Anshul Jain is a software engineer in Bengaluru working on Unity gameplay, multiplayer networking and AI agents for live games.">
-<meta name="theme-color" content="#ffcf24">
+<meta name="theme-color" content="#110718">
 <meta property="og:title" content="Anshul Jain, Software Engineer (Unity + AI)">
 <meta property="og:description" content="Unity gameplay, multiplayer networking and AI agents for live games.">
 <meta property="og:type" content="website">
@@ -14,38 +14,47 @@
 <meta property="og:image" content="https://shadowknight08.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#games">Skip to content</a>
 
-<header class="band hero" id="top">
-  <nav aria-label="Main">
-    <a href="#games">Games</a>
-    <a href="#nomad">Nomad Poker</a>
-    <a href="#ai">AI agents</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-    <a class="btn" href="assets/Anshul_Jain_CV.pdf">Download CV</a>
-  </nav>
+<nav class="bar" aria-label="Main">
+  <div class="container">
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links-main" id="links">
+      <a href="#games">Games</a>
+      <a href="#nomad">Nomad Poker</a>
+      <a href="#ai">AI agents</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </div>
+    <a class="end" href="#contact">Contact</a>
+  </div>
+</nav>
 
+<header class="hero" id="top">
+  <div class="container">
   <div class="intro">
-    <h1>Anshul Jain</h1>
-    <p>Software engineer in Bengaluru working on Unity gameplay, multiplayer networking and AI agents for live games.</p>
+    <h1>Anshul <br>Jain</h1>
+    <p class="lead">Software engineer in Bengaluru working on Unity gameplay, multiplayer networking and AI agents for live games.</p>
+    <p class="row"><a class="btn btn--primary" href="assets/Anshul_Jain_CV.pdf">Download CV</a></p>
+    <p class="hint">Play with the arrow keys or the buttons. Then turn prediction off and feel the lag. This is a small JavaScript model of the problem I solve in Unity.</p>
   </div>
 
   <section class="demo" aria-label="Netcode demo">
     <div class="stage" id="stage" tabindex="0" role="application" aria-label="Playable netcode demo. Arrow keys or A and D move, space jumps.">
-      <figure>
-        <canvas id="mine" role="img" aria-label="Your screen: a small character collecting coins on platforms"></canvas>
+      <figure class="p1">
         <figcaption><b>Your screen</b> <span id="mineNote"></span></figcaption>
+        <div class="crt"><canvas id="mine" role="img" aria-label="Your screen: a small character collecting coins on platforms"></canvas></div>
       </figure>
-      <figure>
-        <canvas id="theirs" role="img" aria-label="Your opponent's screen: the same character, arriving late over the network"></canvas>
+      <figure class="p2">
         <figcaption><b>Your opponent’s screen</b> <span id="theirsNote"></span></figcaption>
+        <div class="crt"><canvas id="theirs" role="img" aria-label="Your opponent's screen: the same character, arriving late over the network"></canvas></div>
       </figure>
     </div>
     <div class="panel">
@@ -59,61 +68,66 @@
       <label class="check" for="predict"><input type="checkbox" id="predict" checked> Client prediction</label>
       <label class="check" for="smooth"><input type="checkbox" id="smooth" checked> Interpolation</label>
     </div>
-    <p class="hint">Play with the arrow keys or the buttons. Then turn prediction off and feel the lag. This is a small JavaScript model of the problem I solve in Unity.</p>
   </section>
+  </div>
 </header>
 
 <main>
-<section class="band games" id="games">
-  <h2>Released games</h2>
-  <p class="lead">Multiplayer titles across mobile, PC and WebGL. Arcado Battle and Arcado Champs are live with 400K+ combined downloads.</p>
-  <div class="big">
-    <article>
-      <a href="https://www.basedgames.fun/play"><img src="assets/img/based-games.webp" width="1200" height="630" alt="Based Games key art: a crowd of toy-like characters reaching for a gold star"></a>
-      <h3>Based Games</h3>
+<section class="games" id="games">
+  <div class="container">
+    <div class="head split">
+      <h2>Released games</h2>
+      <p class="lead">Multiplayer titles across mobile, PC and WebGL. Arcado Battle and Arcado Champs are live with <b class="figure">400K+</b> combined downloads.</p>
+    </div>
+    <div class="versus">
+      <article class="p1">
+        <div class="shot"><a href="https://www.basedgames.fun/play"><img src="assets/img/based-games.webp" width="1200" height="630" alt="Based Games key art: a crowd of toy-like characters reaching for a gold star"></a></div>
+        <header><h3>Based Games</h3><p>X2c</p></header>
       <p>A WebGL party platform on Photon Quantum’s deterministic simulation, with games such as Charms Arena, BTC Kickoff and Dragon Tower. I led the architecture and the game development.</p>
-      <p class="meta">X2c</p>
       <p class="links"><a href="https://www.basedgames.fun/play">Play Based Games</a></p>
-    </article>
-    <article>
-      <a href="https://www.nomadpoker.fun/"><img src="assets/img/nomad-poker.webp" width="1200" height="630" alt="Nomad Poker key art: the logo beside glowing cards and poker chips"></a>
-      <h3>Nomad Poker</h3>
+      </article>
+      <article class="p2">
+        <div class="shot"><a href="https://www.nomadpoker.fun/"><img src="assets/img/nomad-poker.webp" width="1200" height="630" alt="Nomad Poker key art: the logo beside glowing cards and poker chips"></a></div>
+        <header><h3>Nomad Poker</h3><p>X2c</p></header>
       <p>Provably fair poker in the browser, for coins or for test-network SOL at on-chain tables. I led the architecture and the game development.</p>
-      <p class="meta">X2c</p>
       <p class="links"><a href="https://www.nomadpoker.fun/">Play Nomad Poker</a> <a href="#nomad">How the shuffle works</a></p>
-    </article>
-    <article>
-      <img src="assets/img/calyx-chronicles.webp" width="1280" height="587" loading="lazy" alt="Calyx Chronicles title screen with two inked robots either side of the logo">
-      <h3>Calyx Chronicles</h3>
+      </article>
+    </div>
+    <div class="pair">
+      <article class="">
+        <div class="shot"><img src="assets/img/calyx-chronicles.webp" width="1280" height="587" loading="lazy" alt="Calyx Chronicles title screen with two inked robots either side of the logo"></div>
+        <header><h3>Calyx Chronicles</h3><p>Petals Studio</p></header>
       <p>Mobile multiplayer on Photon Quantum’s ECS, tuned for thousands of concurrent players. I wrote gameplay inside a fixed-point deterministic simulation and built the skin customisation system on PlayFab.</p>
-      <p class="meta">Petals Studio</p>
       <p class="links"><a href="https://play.google.com/store/apps/details?id=studio.petals.game.cc">Google Play</a>
         <a href="https://drive.google.com/file/d/1Do8PFdNXsmMHcXmcA8IhTv4jLq6S3Qor/view">Pizza Delivery clip</a>
         <a href="https://drive.google.com/file/d/1-kRHUGL-FtdxtdgZbem2z3sQv-ecgzeq/view">Race to Heaven clip</a>
         <a href="https://drive.google.com/file/d/1kplCfLrp0vP6TcxD2sp2yKaT8qmNpWGA/view">Bread Crumbs clip</a></p>
-    </article>
-    <article>
-      <img src="assets/img/carr-obby.webp" width="1280" height="591" loading="lazy" alt="Loading screen with sports cars racing around a looping track">
-      <h3>Carr Obby</h3>
+      </article>
+      <article class="">
+        <div class="shot"><img src="assets/img/carr-obby.webp" width="1280" height="591" loading="lazy" alt="Loading screen with sports cars racing around a looping track"></div>
+        <header><h3>Carr Obby</h3><p>Terra</p></header>
       <p>A 3D multiplayer obstacle course. I built character movement, collision response and the camera, plus state sync, latency compensation and reconnects for players on unstable mobile connections.</p>
-      <p class="meta">Terra</p>
       <p class="links"><a href="https://play.google.com/store/apps/details?id=com.terrabyte.terra">Google Play</a>
         <a href="https://drive.google.com/file/d/1a_Zm8Cy3yzBQLJrhI-M9ZR6XGcJy5bel/view">Gameplay trailer</a></p>
-    </article>
-  </div>
-  <ul class="list">
-    <li><h3>Arcado Battle</h3><p>Real-time PvP MOBA with quick matches. Live. <span class="meta">Gape Labs</span></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.gapelabs.arcadobattle">Google Play</a></p></li>
-    <li><h3>Arcado Champs</h3><p>Multiplayer tower defence driven by slot-machine spins. Live. <span class="meta">Gape Labs</span></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.gapelabs.arcadochamps">Google Play</a> <a href="https://apps.apple.com/app/id6462787818">App Store</a></p></li>
-    <li><h3>Multiplayer Ludo</h3><p>Mobile multiplayer on Photon, with AI bots so matches start without a full lobby. Live. <span class="meta">Terra</span></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.terrabyte.terra">Google Play</a></p></li>
+      </article>
+    </div>
+    <ul class="roster">
+    <li><h3>Arcado Battle</h3><p>Real-time PvP MOBA with quick matches. Live.</p><p class="studio">Gape Labs</p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.gapelabs.arcadobattle">Google Play</a></p></li>
+    <li><h3>Arcado Champs</h3><p>Multiplayer tower defence driven by slot-machine spins. Live.</p><p class="studio">Gape Labs</p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.gapelabs.arcadochamps">Google Play</a> <a href="https://apps.apple.com/app/id6462787818">App Store</a></p></li>
+    <li><h3>Multiplayer Ludo</h3><p>Mobile multiplayer on Photon, with AI bots so matches start without a full lobby. Live.</p><p class="studio">Terra</p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.terrabyte.terra">Google Play</a></p></li>
   </ul>
+  </div>
 </section>
 
-<section class="band nomad" id="nomad">
+<section class="nomad" id="nomad">
+  <div class="container">
+  <div class="head">
   <h2>Nomad Poker proves its shuffle to every player</h2>
   <p class="lead">Online poker usually asks you to trust the house. Here the table locks in the deck before it deals, and your own device checks the cards afterwards.</p>
+  </div>
 
   <div class="table" id="table">
-    <div class="felt">
+    <div class="felt crt">
       <div><p id="boardName">Board</p><div class="cards" id="board" role="img"></div></div>
       <div><p id="handName">Your hand</p><div class="cards" id="hand" role="img"></div></div>
     </div>
@@ -121,9 +135,9 @@
       <p><b>Fingerprint, shown before the deal</b><code id="commit">&nbsp;</code></p>
       <p><b>Seed, revealed after the hand</b><code id="seed">Hidden until the hand ends</code></p>
       <p class="verdict" id="verdict" role="status">Your cards are dealt. Check the deck, or swap a card first and try to cheat.</p>
-      <p class="row"><button type="button" class="btn" id="check">Check the deck</button>
-        <button type="button" class="btn line" id="swap">Swap a card</button>
-        <button type="button" class="btn line" id="deal">New hand</button></p>
+      <p class="row"><button type="button" class="btn btn--primary" id="check">Check the deck</button>
+        <button type="button" class="btn" id="swap">Swap a card</button>
+        <button type="button" class="btn" id="deal">New hand</button></p>
     </div>
   </div>
   <p class="note">This demo runs the same commit, shuffle and check steps as Nomad’s coin tables, here in your browser. No real game is involved.</p>
@@ -133,7 +147,7 @@
     <li><h4>Players commit</h4><p>Every seated player adds a secret seed. The hand cannot start until all of them have.</p></li>
     <li><h4>VRF adds randomness</h4><p>A verifiable random function supplies 32 bytes. Late or replayed values are rejected.</p></li>
     <li><h4>SHA-256 mixes them</h4><p>Table, hand number, VRF output and player seeds become one shuffle seed. No single party picks the deck.</p></li>
-    <li><h4>The deck is shuffled</h4><p>Fisher–Yates, with rejection sampling so no card position is favoured by rounding.</p></li>
+    <li><h4>The deck is shuffled</h4><p>Fisher-Yates, with rejection sampling so no card position is favoured by rounding.</p></li>
     <li><h4>Your device replays it</h4><p>It rebuilds the deck, then checks the button, your seed, your cards and the action log.</p></li>
   </ol>
 
@@ -145,11 +159,15 @@
     <div><dt>Audit trail</dt><dd>Each action is hashed onto the one before it, so an edited or missing move breaks the chain.</dd></div>
     <div><dt>Status</dt><dd>SOL tables run on Solana’s test network, not with real money.</dd></div>
   </dl>
+  </div>
 </section>
 
-<section class="band ai" id="ai">
+<section class="ai" id="ai">
+  <div class="container">
+  <div class="head split">
   <h2>AI agents that help run live games</h2>
   <p class="lead">At Gape Labs I build LLM-based agents for LiveOps, and the gameplay architecture they plug into.</p>
+  </div>
   <ol class="flow">
     <li><h3>Read</h3><p>The agent reads game and player data.</p></li>
     <li><h3>Plan</h3><p>It plans the work: an event, a content update or an economy change.</p></li>
@@ -157,21 +175,27 @@
     <li><h3>Change the live game</h3><p>Changes respect player state, sync and the cost of a bad live update.</p></li>
   </ol>
   <p class="after">These workflows take over repetitive production and live-ops setup, so the team spends its time on design decisions.</p>
+  </div>
 </section>
 
-<section class="band exp" id="experience">
+<section class="exp" id="experience">
+  <div class="container">
   <h2>Experience</h2>
-  <article>
-    <header><h3>Gape Labs</h3><p>Software Engineer (Unity + AI)</p><p>India</p><p class="when">January 2026 to present</p></header>
+  <div class="roles">
+    <details open class="now">
+      <summary><h3>Gape Labs</h3><span class="job">Software Engineer (Unity + AI)</span><span class="place">India</span><span class="when">January 2026 to present</span></summary>
+      <div class="body">
     <ul>
       <li>Work on Arcado Battle and Arcado Champs, two live titles with 400K+ combined downloads.</li>
       <li>Lead gameplay architecture, setting the structure that game systems are built on and owning technical decisions from design through production.</li>
       <li>Build LLM-based agents that carry out events, content updates and economy tuning.</li>
       <li>Designed the tool layer that exposes game data and live configuration to agents as safe actions.</li>
     </ul>
-  </article>
-  <article>
-    <header><h3>Terra</h3><p>Software Engineer (Unity)</p><p>Bengaluru, India</p><p class="when">March 2025 to December 2025</p></header>
+      </div>
+    </details>
+    <details open>
+      <summary><h3>Terra</h3><span class="job">Software Engineer (Unity)</span><span class="place">Bengaluru, India</span><span class="when">March 2025 to December 2025</span></summary>
+      <div class="body">
     <ul>
       <li>Wrote and shipped gameplay features for two live titles, Multiplayer Ludo and Carr Obby.</li>
       <li>Built Carr Obby’s character movement, collision response and camera from designer specifications, reworking the feel across playtests.</li>
@@ -180,10 +204,11 @@
       <li>Triaged live production bugs with QA, profiling across device tiers to find the cause.</li>
       <li>Reviewed teammates’ code and worked inside a proprietary C# wrapper framework.</li>
     </ul>
-  </article>
-  <article>
-    <header><h3>Petals Studio</h3><p>Software Engineer (Unity)</p><p>New Delhi, India (remote)</p><p class="when">May 2023 to December 2024</p></header>
-    <div>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Petals Studio</h3><span class="job">Software Engineer (Unity)</span><span class="place">New Delhi, India (remote)</span><span class="when">May 2023 to December 2024</span></summary>
+      <div class="body">
     <ul>
       <li>Shipped Calyx Chronicles on Photon Quantum’s ECS architecture.</li>
       <li>Kept every gameplay calculation bit-exact across Android, iOS and WebGL. Floating point diverges between devices and causes desyncs, so the simulation is fixed-point.</li>
@@ -194,49 +219,58 @@
       <li>Worked daily with product, design, art and QA in an agile team.</li>
     </ul>
     <figure><img src="assets/img/skin-customisation.webp" width="1052" height="592" loading="lazy" alt="Character customisation screen with a wardrobe of outfits and the caption Choose your look"><figcaption>Character skin customisation</figcaption></figure>
-    </div>
-  </article>
-  <article>
-    <header><h3>Capital Rush</h3><p>Unity Developer Intern</p><p>Jaipur, India</p><p class="when">January 2023 to March 2023</p></header>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Capital Rush</h3><span class="job">Unity Developer Intern</span><span class="place">Jaipur, India</span><span class="when">January 2023 to March 2023</span></summary>
+      <div class="body">
     <ul>
       <li>Built gameplay features backed by PlayFab, using it to store and serve player data.</li>
       <li>Implemented game interfaces from UI/UX designers’ work.</li>
     </ul>
-  </article>
+      </div>
+    </details>
+  </div>
+  </div>
 </section>
 
-<section class="band side" id="projects">
+<section class="side" id="projects">
+  <div class="container">
   <h2>Side projects</h2>
-  <div class="cols">
-    <article class="lead-project">
+  <article class="lead-project">
+    <div>
       <h3>WebGL multiplayer at X2c</h3>
       <p class="meta">Contract Unity developer, 2026 to present</p>
       <p>Alongside my main role I led the architecture and game development of <a href="https://www.basedgames.fun/play">Based Games</a> and <a href="https://www.nomadpoker.fun/">Nomad Poker</a>, from spec through release.</p>
-      <ul>
+    </div>
+    <ul>
         <li><b>Addressables inside a deterministic simulation.</b> Async loading and frame-exact lockstep do not naturally coexist. I reworked the load sequencing so content streams in without desyncing clients.</li>
         <li><b>A smaller first download.</b> Maps moved to remote Addressable groups on Cloudflare R2, loaded on demand.</li>
         <li><b>A tight browser memory budget.</b> I profile GC pressure, draw calls and load times against it.</li>
       </ul>
-    </article>
-    <article>
-      <a href="https://makra.itch.io/motel-chamunda"><img src="assets/img/motel-chamunda.webp" width="1280" height="720" loading="lazy" alt="Motel Chamunda title screen: driving a jeep down a forest road under a red sky"></a>
+  </article>
+  <article class="jam">
+    <div class="shot"><a href="https://makra.itch.io/motel-chamunda"><img src="assets/img/motel-chamunda.webp" width="1280" height="720" loading="lazy" alt="Motel Chamunda title screen: driving a jeep down a forest road under a red sky"></a></div>
+    <div>
       <h3>Motel Chamunda</h3>
       <p class="meta">Brackeys Game Jam, one week</p>
       <p>I wrote the interaction system, an event-based task system and a working chess game as a side objective.</p>
       <p class="links"><a href="https://makra.itch.io/motel-chamunda">Play on itch.io</a></p>
-    </article>
-  </div>
-  <div class="cols even">
+    </div>
+  </article>
+  <div class="small">
     <article><h3>AR application</h3><p>Vuforia image targets that spawn interactive 3D objects, animated by user interaction.</p><p class="links"><a href="https://github.com/shadowknight08/Ar-Application">Code on GitHub</a></p></article>
     <article><h3>Service application</h3><p>A mobile insurance app in Unity, with AWS S3 storage and the Google Static Maps API.</p><p class="links"><a href="https://github.com/shadowknight08/Service-Application-App">Code on GitHub</a></p></article>
   </div>
+  </div>
 </section>
 
-<section class="band skills" id="skills">
+<section class="skills" id="skills">
+  <div class="container">
   <h2>Skills</h2>
   <dl>
-    <div class="wide"><dt>Multiplayer networking</dt><dd>Deterministic lockstep and rollback, client-side prediction, lag compensation, server authority, state replication, Photon Quantum, Photon PUN, Netcode for GameObjects</dd></div>
-    <div class="wide"><dt>AI and agentic systems</dt><dd>Generative AI, LLMs, AI agents, agentic workflows, multi-agent orchestration, tool and function calling, prompt engineering, LiveOps automation</dd></div>
+    <div class="wide p1"><dt>Multiplayer networking</dt><dd>Deterministic lockstep and rollback, client-side prediction, lag compensation, server authority, state replication, Photon Quantum, Photon PUN, Netcode for GameObjects</dd></div>
+    <div class="wide p2"><dt>AI and agentic systems</dt><dd>Generative AI, LLMs, AI agents, agentic workflows, multi-agent orchestration, tool and function calling, prompt engineering, LiveOps automation</dd></div>
     <div><dt>Languages</dt><dd>C#, C++, Python, JavaScript, Java</dd></div>
     <div><dt>Game engines</dt><dd>Unity (3+ years commercial), Unreal Engine 5, Photon Quantum ECS</dd></div>
     <div><dt>3D maths</dt><dd>Vectors, quaternions, matrix transforms, fixed-point arithmetic, collision detection and response, character movement, camera control</dd></div>
@@ -244,9 +278,11 @@
     <div><dt>Backend and tools</dt><dd>PlayFab, AWS S3 and CloudFront, Cloudflare R2, Unity Profiler, Jira, CI/CD, Plastic SCM, Git, GitHub</dd></div>
     <div><dt>Platforms</dt><dd>Android, iOS and WebGL, including store submission and technical compliance</dd></div>
   </dl>
+  </div>
 </section>
 
-<section class="band about" id="about">
+<section class="about" id="about">
+  <div class="container">
   <img src="assets/img/anshul-jain.webp" width="430" height="537" loading="lazy" alt="Anshul Jain, in a dark hoodie, looking to one side">
   <div>
     <h2>A player first</h2>
@@ -255,18 +291,21 @@
     <p>B.Tech, Computer Science and Engineering<br>JECRC University, Jaipur, 2019 to 2023</p>
     <p>Coursework included data structures and algorithms, object-oriented programming in C++, computer graphics, operating systems, computer networks and databases.</p>
   </div>
+  </div>
 </section>
 </main>
 
-<footer class="band contact" id="contact">
+<footer class="contact" id="contact">
+  <div class="container">
   <h2>Get in touch</h2>
   <p class="mail"><a href="mailto:anshuljainofficial@gmail.com">anshuljainofficial@<wbr>gmail.com</a></p>
-  <p class="row"><button type="button" class="btn" id="copy">Copy email</button>
+  <p class="row"><button type="button" class="btn btn--primary" id="copy">Copy email</button>
     <a class="btn" href="assets/Anshul_Jain_CV.pdf">Download CV</a></p>
-  <p class="row plain"><a href="https://www.linkedin.com/in/anshul-jain-b8a098209/">LinkedIn</a>
+  <p class="plain"><a href="https://www.linkedin.com/in/anshul-jain-b8a098209/">LinkedIn</a>
     <a href="https://github.com/shadowknight08">GitHub</a>
     <a href="tel:+919024710379">+91 90247 10379</a>
     <span>Bengaluru, India</span></p>
+  </div>
 </footer>
 <script src="js/site.js"></script>
 <script src="js/shuffle.js"></script>

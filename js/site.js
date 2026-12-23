@@ -18,12 +18,19 @@
     setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
   });
 
+  // Phone menu. Without this script the links are simply listed.
+  const menu = $('menu'), links = $('links');
+  const toggle = open => { menu.setAttribute('aria-expanded', open); links.classList.toggle('open', open); };
+  menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', () => toggle(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { toggle(false); menu.focus(); } });
+
   /* Netcode demo.
      The local simulation runs at 60 ticks a second and every tick is recorded.
      The server sees a tick half a ping later, and broadcasts 20 snapshots a second.
      A snapshot arrives another half ping later, or is lost. */
   const HZ = 60, SNAP = 3, KEEP = 600, BUFFER = 6;
-  const W = 16, H = 8.6, GROUND = 7.4;
+  const W = 16, H = 8, GROUND = 7.4;
   const PLATFORMS = [[1.2, 5.2, 3.6], [6.4, 4.7, 3.2], [11.2, 5.2, 3.6]]; // x, y, width
   const COINS = [[3, 4.4], [8, 6.7], [8, 3.9], [14.4, 6.7], [13, 4.4], [1.2, 6.7]];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -87,63 +94,49 @@
   };
 
   const css = getComputedStyle(document.documentElement);
-  const C = Object.fromEntries(['yellow', 'pink', 'cyan', 'ink'].map(n => [n, css.getPropertyValue('--' + n).trim()]));
+  const C = Object.fromEntries(['paper-2', 'paper-3', 'rule', 'ink', 'accent', 'accent-2', 'accent-ink']
+    .map(n => [n, css.getPropertyValue('--color-' + n).trim()]));
+  // Ember is where you are now, acid is what the network knows.
+  const NOW = C.accent, NET = C['accent-2'];
+  const TOP = .9; // The canvas shows the world from here down.
+
+  const round = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 
   const scene = c => {
-    c.fillStyle = C.cyan; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffe98f'; c.beginPath(); c.arc(12.9, 2, 1.05, 0, 7); c.fill();
-    c.fillStyle = '#c4f0fd';
-    for (const [x, y, s] of [[2.6, 1.7, 1], [8.7, 2.3, .75]]) {
-      c.beginPath(); c.arc(x, y, .55 * s, 0, 7); c.arc(x + .8 * s, y - .25 * s, .75 * s, 0, 7); c.arc(x + 1.7 * s, y, .55 * s, 0, 7);
-      c.rect(x, y, 1.7 * s, .55 * s); c.fill();
-    }
-    c.fillStyle = '#7fdcf7'; hill(c, 6.9, [[0, 5.6], [3, 4.3], [6, 5.9], [9.5, 4], [13, 5.7], [16, 4.8]]);
-    c.fillStyle = '#189fce'; hill(c, 7.4, [[0, 6.9], [2.5, 6.1], [6, 6.9], [10.5, 5.9], [14, 6.8], [16, 6.3]]);
-    c.fillStyle = C.pink; c.fillRect(0, GROUND, W, H);
-    c.fillStyle = '#ff8dbb'; c.fillRect(0, GROUND, W, .16);
-    c.fillStyle = '#d92a72';
-    for (let x = .5; x < W; x += 1.6) c.fillRect(x, GROUND + .5, .8, .22);
+    c.fillStyle = C['paper-2']; c.fillRect(0, 0, W, H);
+    c.fillStyle = C['paper-3'];
+    for (const [x, y, w] of [[0, 5.9, 2.2], [2.2, 3.4, 2.4], [5.6, 4.6, 1.8], [7.4, 2.6, 2.6], [11, 5.2, 1.6], [12.6, 3, 2.2]]) c.fillRect(x, y, w, H);
+    c.fillStyle = C.rule; c.fillRect(0, GROUND, W, H);
+    c.fillStyle = C.ink; c.fillRect(0, GROUND, W, .1);
     for (const [x, y, w] of PLATFORMS) {
-      c.fillStyle = '#d99700'; round(c, x, y, w, .55, .16);
-      c.fillStyle = C.yellow; round(c, x, y, w, .34, .16);
+      c.fillStyle = C.rule; c.fillRect(x, y, w, .42);
+      c.fillStyle = C.ink; c.fillRect(x, y, w, .1);
     }
   };
-  const hill = (c, base, pts) => {
-    c.beginPath(); c.moveTo(0, H); c.lineTo(...pts[0]);
-    for (let i = 1; i < pts.length; i++) {
-      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], m = (ax + bx) / 2;
-      c.bezierCurveTo(m, ay, m, by, bx, by);
-    }
-    c.lineTo(W, H); c.fill();
-  };
-  const round = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 
   const coin = (c, i) => {
     const [x, y] = COINS[i], s = reduced ? 1 : Math.abs(Math.cos(tick / 16)) * .8 + .2;
-    c.fillStyle = C.ink; c.beginPath(); c.ellipse(x, y, .36 * s + .06, .42, 0, 0, 7); c.fill();
-    c.fillStyle = C.yellow; c.beginPath(); c.ellipse(x, y, .3 * s, .35, 0, 0, 7); c.fill();
+    c.fillStyle = C.ink; c.fillRect(x - .28 * s, y - .28, .56 * s, .56);
   };
 
-  const hero = (c, p) => {
+  const hero = (c, p, colour) => {
     const run = p.ground && Math.abs(p.vx) > .02 ? Math.sin(p.x * 5) * .16 : 0;
     c.save(); c.translate(p.x, p.y);
     c.fillStyle = C.ink;
-    round(c, -.32 + run, -.24, .26, .24, .08); round(c, .06 - run, -.24, .26, .24, .08);
+    c.fillRect(-.32 + run, -.24, .24, .24); c.fillRect(.08 - run, -.24, .24, .24);
     c.scale(p.face, 1);
-    round(c, -.5, -1.22, 1, 1.06, .3);
-    c.fillStyle = '#fff'; round(c, -.42, -1.14, .84, .9, .24);
-    c.fillStyle = C.pink; c.beginPath(); c.roundRect(-.42, -1.14, .84, .32, [.24, .24, 0, 0]); c.fill();
-    c.fillStyle = C.ink; round(c, .1, -.88, .52, .13, .06);
-    round(c, .02, -.68, .12, .22, .06); round(c, .24, -.68, .12, .22, .06);
+    c.fillStyle = colour; round(c, -.5, -1.22, 1, 1.02, .1);
+    c.fillStyle = C['accent-ink']; c.fillRect(-.08, -.96, .58, .34);
+    c.fillStyle = C.ink; c.fillRect(.06, -.88, .14, .18); c.fillRect(.3, -.88, .14, .18);
     c.restore();
   };
 
-  const ghost = (c, p) => {
-    c.save(); c.translate(p.x, p.y); c.strokeStyle = C.ink; c.lineWidth = .08; c.setLineDash([.2, .14]);
-    c.beginPath(); c.roundRect(-.5, -1.22, 1, 1.22, .3); c.stroke();
+  const ghost = (c, p, colour, label) => {
+    c.save(); c.translate(p.x, p.y); c.strokeStyle = colour; c.lineWidth = .08; c.setLineDash([.2, .14]);
+    c.strokeRect(-.5, -1.22, 1, 1.2);
     c.restore();
-    c.fillStyle = C.ink; c.font = '700 .5px Figtree, sans-serif'; c.textAlign = 'center';
-    c.fillText('server', Math.min(W - 1, Math.max(1, p.x)), p.y - 1.42);
+    c.fillStyle = colour; c.font = '700 .5px Chivo, sans-serif'; c.textAlign = 'center';
+    c.fillText(label, Math.min(W - 1, Math.max(1, p.x)), p.y - 1.42);
   };
 
   const canvases = [$('mine'), $('theirs')];
@@ -155,13 +148,11 @@
     const mine = net.predict ? at(tick - 1) : received(), theirs = received();
     canvases.forEach((v, i) => {
       const c = v.getContext('2d'), p = i ? theirs : mine;
-      c.setTransform(v.width / W, 0, 0, v.height / H, 0, 0);
+      const k = v.width / W, now = i || !net.predict, s = now ? at(tick - 1) : onServer();
+      c.setTransform(k, 0, 0, k, 0, -TOP * k);
       scene(c); coin(c, p.coin);
-      if (!i && net.predict) {
-        const s = onServer();
-        if (Math.hypot(s.x - p.x, s.y - p.y) > .7) ghost(c, s);
-      }
-      hero(c, p);
+      if (Math.hypot(s.x - p.x, s.y - p.y) > .7) ghost(c, s, now ? NOW : NET, now ? 'you now' : 'server');
+      hero(c, p, i ? NET : NOW);
     });
   };
 
