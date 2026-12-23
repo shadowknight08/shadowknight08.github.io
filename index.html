@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Anshul Jain</title>
-<meta name="claude:search" content="Portfolio website of Anshul Jain, a software engineer working in Unity and AI. It opens with a playable netcode demo on a bright yellow arcade-style page, then covers released games, AI agent work, experience, side projects, skills and contact details. Also: personal site, resume, CV, game developer portfolio.">
+<meta name="claude:search" content="Portfolio website of Anshul Jain, a software engineer working in Unity and AI. It opens with a playable netcode demo on a bright yellow arcade-style page, then covers released games, a provably fair poker shuffle visitors can check, AI agent work, experience, side projects, skills and contact details. Also: personal site, resume, CV, game developer portfolio.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Anshul Jain is a software engineer in Bengaluru working on Unity gameplay, multiplayer networking and AI agents for live games.">
 <meta name="theme-color" content="#ffcf24">
@@ -23,6 +23,7 @@
 <header class="band hero" id="top">
   <nav aria-label="Main">
     <a href="#games">Games</a>
+    <a href="#nomad">Nomad Poker</a>
     <a href="#ai">AI agents</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
@@ -77,9 +78,9 @@
     <article>
       <a href="https://www.nomadpoker.fun/"><img src="assets/img/nomad-poker.webp" width="1200" height="630" alt="Nomad Poker key art: the logo beside glowing cards and poker chips"></a>
       <h3>Nomad Poker</h3>
-      <p>Poker in the browser, with guest play so anyone can sit down without an account. I led the architecture and the game development.</p>
+      <p>Provably fair poker in the browser, for coins or for test-network SOL at on-chain tables. I led the architecture and the game development.</p>
       <p class="meta">X2c</p>
-      <p class="links"><a href="https://www.nomadpoker.fun/">Play Nomad Poker</a></p>
+      <p class="links"><a href="https://www.nomadpoker.fun/">Play Nomad Poker</a> <a href="#nomad">How the shuffle works</a></p>
     </article>
     <article>
       <img src="assets/img/calyx-chronicles.webp" width="1280" height="587" loading="lazy" alt="Calyx Chronicles title screen with two inked robots either side of the logo">
@@ -105,6 +106,45 @@
     <li><h3>Arcado Champs</h3><p>Multiplayer tower defence driven by slot-machine spins. Live. <span class="meta">Gape Labs</span></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.gapelabs.arcadochamps">Google Play</a> <a href="https://apps.apple.com/app/id6462787818">App Store</a></p></li>
     <li><h3>Multiplayer Ludo</h3><p>Mobile multiplayer on Photon, with AI bots so matches start without a full lobby. Live. <span class="meta">Terra</span></p><p class="links"><a href="https://play.google.com/store/apps/details?id=com.terrabyte.terra">Google Play</a></p></li>
   </ul>
+</section>
+
+<section class="band nomad" id="nomad">
+  <h2>Nomad Poker proves its shuffle to every player</h2>
+  <p class="lead">Online poker usually asks you to trust the house. Here the table locks in the deck before it deals, and your own device checks the cards afterwards.</p>
+
+  <div class="table" id="table">
+    <div class="felt">
+      <div><p id="boardName">Board</p><div class="cards" id="board" role="img"></div></div>
+      <div><p id="handName">Your hand</p><div class="cards" id="hand" role="img"></div></div>
+    </div>
+    <div class="proof">
+      <p><b>Fingerprint, shown before the deal</b><code id="commit">&nbsp;</code></p>
+      <p><b>Seed, revealed after the hand</b><code id="seed">Hidden until the hand ends</code></p>
+      <p class="verdict" id="verdict" role="status">Your cards are dealt. Check the deck, or swap a card first and try to cheat.</p>
+      <p class="row"><button type="button" class="btn" id="check">Check the deck</button>
+        <button type="button" class="btn line" id="swap">Swap a card</button>
+        <button type="button" class="btn line" id="deal">New hand</button></p>
+    </div>
+  </div>
+  <p class="note">This demo runs the same commit, shuffle and check steps as Nomad’s coin tables, here in your browser. No real game is involved.</p>
+
+  <h3 class="sub">How an on-chain hand is dealt</h3>
+  <ol class="steps">
+    <li><h4>Players commit</h4><p>Every seated player adds a secret seed. The hand cannot start until all of them have.</p></li>
+    <li><h4>VRF adds randomness</h4><p>A verifiable random function supplies 32 bytes. Late or replayed values are rejected.</p></li>
+    <li><h4>SHA-256 mixes them</h4><p>Table, hand number, VRF output and player seeds become one shuffle seed. No single party picks the deck.</p></li>
+    <li><h4>The deck is shuffled</h4><p>Fisher–Yates, with rejection sampling so no card position is favoured by rounding.</p></li>
+    <li><h4>Your device replays it</h4><p>It rebuilds the deck, then checks the button, your seed, your cards and the action log.</p></li>
+  </ol>
+
+  <dl class="guards">
+    <div><dt>Hidden cards</dt><dd>On-chain hands are played in a MagicBlock rollup inside a trusted execution environment. Account permissions let only a player’s own key read their cards until the hand ends.</dd></div>
+    <div><dt>Money</dt><dd>The program refuses a table whose ledger does not add up, or whose escrow does not cover what it owes. Rake has a 10% ceiling in code, and an idle table has an emergency exit back to Solana.</dd></div>
+    <div><dt>Keys</dt><dd>A play key acts for the wallet without a prompt on every bet. It expires, and one action revokes it on every device.</dd></div>
+    <div><dt>AI players</dt><dd>A player’s Agent can buy in up to a set stake, play its seat and leave. The program gives it no way to withdraw.</dd></div>
+    <div><dt>Audit trail</dt><dd>Each action is hashed onto the one before it, so an edited or missing move breaks the chain.</dd></div>
+    <div><dt>Status</dt><dd>SOL tables run on Solana’s test network, not with real money.</dd></div>
+  </dl>
 </section>
 
 <section class="band ai" id="ai">
@@ -229,5 +269,6 @@
     <span>Bengaluru, India</span></p>
 </footer>
 <script src="js/site.js"></script>
+<script src="js/shuffle.js"></script>
 </body>
 </html>
