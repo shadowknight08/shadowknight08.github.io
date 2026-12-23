@@ -27,6 +27,10 @@ A 60 Hz simulation records every tick. The server view is the recording half a p
 
 `js/shuffle.js` follows Nomad Poker's coin-table protocol, `nomad-poker/shuffle/v1`, as shipped in its public client: SHA-256 commitment, SHA-256 counter stream, rejection sampling, Fisher-Yates, then a rebuild from the revealed seed. Keep the byte order, card order and burn positions as they are.
 
+## Layout
+
+The colour bands (yellow, white, purple, pink, cyan, ink) are the look; keep them. Below the hero, each section has its own layout. Avoid boxed cards, icon or bullet decoration, and repeated equal grids. Each job is a `<details>` row, and the current one has the class `now`.
+
 ## Content rules
 
 Facts come from the CV, or from the shipped games for technical detail. Nomad Poker's SOL tables run on Solana's test network; keep that stated until it changes. Do not add metrics, clients or testimonials that are not in it.
